@@ -1,0 +1,46 @@
+P1     --> Server:    request initialization site
+Server --> P1:        respond with initialization site
+
+note left of P1:      configure options
+
+P1     --> Server:    start game (options)
+Server --> P1:        change protocol
+
+note over P1:         wait for other\nplayers to join
+
+P2     --> Server:    join game
+Server --> P2:        change protocol
+
+Server  -> P1:        start game (rules)
+Server  -> P2:        start game (rules)
+
+note over P1, P2:     placing phase
+P1      -> Server:    place cell (x,y)
+P2      -> Server:    place cell (x,y)
+Server  -> P2:        P1 placed cell (x,y)
+Server  -> P2:        error: P1 already placed (x,y)
+P1      -> Server:    ...
+Server  -> P1:        ...
+P2      -> Server:    ...
+Server  -> P2:        ...
+note over P1, P2:     end of placing phase
+
+note over P1:         compute grid
+note over Server:     compute grid
+note over P2:         compute grid
+
+Server  -> P1:        checksum of grid (checksum)
+Server  -> P2:        checksum of grid (ckecksum)
+
+note over P1:         checksums don't match
+note over P2:         checksums match
+
+P1      -> Server:    request grid
+Server  -> P1:        send grid (grid,rules,state)
+
+note over P1, P2:     if game not over: goto placing phase
+
+Server  -> P2:        You won/You placed 1st
+Server  -> P1:        You lost/You placed 2nd
+
+note over P1, P2:     game over
