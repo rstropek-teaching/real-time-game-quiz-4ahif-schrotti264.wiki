@@ -3,4 +3,4 @@
 
 ![](websocket-communication-two-players.puml)
 
-![](websocket-communication-two-players.svg)
+![](websocket-communication-two-players.png)
